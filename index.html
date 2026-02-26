@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Monitor Pro</title>
+    
+    <!-- SF Pro Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles-ios.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="main-header">
+            <h1 class="title">Health Monitor</h1>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span class="status-text" id="statusText">ГОТОВ</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Video Panel -->
+            <section class="video-panel">
+                <div class="video-container">
+                    <video id="videoElement" autoplay playsinline muted></video>
+                    <canvas id="poseCanvas"></canvas>
+                    
+                    <!-- Camera Request Overlay -->
+                    <div class="video-overlay" id="videoOverlay">
+                        <div class="camera-request">
+                            <button class="camera-btn" id="cameraBtn">
+                                <span class="btn-icon">📷</span>
+                                <span class="btn-text">Включить камеру</span>
+                            </button>
+                            <p class="camera-hint">Нажмите для начала мониторинга</p>
+                        </div>
+                    </div>
+                    
+                    <!-- No Face Indicator -->
+                    <div class="no-face-indicator" id="noFaceIndicator">
+                        <span>👤</span> Лицо не обнаружено
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Panel -->
+            <aside class="stats-panel">
+                
+                <!-- Age Card -->
+                <div class="stat-card age-card">
+                    <div class="stat-label">ВОЗРАСТ</div>
+                    <div class="stat-value age-value" id="ageValue">--</div>
+                    <div class="stat-unit">лет</div>
+                </div>
+
+                <!-- Vitals Grid -->
+                <div class="vitals-grid">
+                    <!-- Heart Rate -->
+                    <div class="stat-card vital-card heart">
+                        <div class="stat-label">Пульс</div>
+                        <div class="stat-value" id="pulseValue">--</div>
+                        <div class="stat-unit">уд/мин</div>
+                        <div class="pulse-ring" id="pulseRing">
+                            <svg viewBox="0 0 24 24"><path d="M3 12h3l3-9 4 18 3-9h5v2h-4l-2 6-4-18-3 9H3v-2z"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Breathing -->
+                    <div class="stat-card vital-card breath">
+                        <div class="stat-label">Дыхание</div>
+                        <div class="stat-value" id="breathValue">--</div>
+                        <div class="stat-unit">вдох/мин</div>
+                    </div>
+
+                    <!-- Blinks -->
+                    <div class="stat-card vital-card blink">
+                        <div class="stat-label">Моргания</div>
+                        <div class="stat-value" id="blinkValue">--</div>
+                        <div class="stat-unit">раз/мин</div>
+                    </div>
+                </div>
+
+                <!-- Posture -->
+                <div class="stat-card progress-card">
+                    <div class="stat-label">
+                        <span>Осанка</span>
+                        <span id="posturePercent">--%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="postureBar"></div>
+                    </div>
+                </div>
+
+                <!-- Fatigue -->
+                <div class="stat-card progress-card">
+                    <div class="stat-label">
+                        <span>Усталость</span>
+                        <span id="fatiguePercent">--%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar fatigue" id="fatigueBar"></div>
+                    </div>
+                </div>
+
+                <!-- Stress -->
+                <div class="stat-card progress-card">
+                    <div class="stat-label">
+                        <span>Стресс</span>
+                        <span id="stressPercent">--%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar stress" id="stressBar"></div>
+                    </div>
+                </div>
+
+            </aside>
+
+        </main>
+
+        <!-- Recommendations -->
+        <section class="recommendations-panel">
+            <h2 class="recommendations-title">Рекомендации</h2>
+            <div class="recommendations-list" id="recommendationsList">
+                <div class="recommendation-empty">
+                    Рекомендации появятся при отслеживании...
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MediaPipe -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+
+    <script src="app-ios.js"></script>
+</body>
+</html>

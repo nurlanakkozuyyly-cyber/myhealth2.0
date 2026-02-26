@@ -1,0 +1,579 @@
+/* ==========================================
+   HEALTH MONITOR PRO - iOS 26 GLASS STYLE
+   Apple-inspired glass morphism дизайн
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
+
+/* CSS Variables - iOS 26 Palette */
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-bg-strong: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    
+    --ios-blue: #0a84ff;
+    --ios-green: #30d158;
+    --ios-orange: #ff9f0a;
+    --ios-red: #ff453a;
+    --ios-purple: #bf5af2;
+    --ios-pink: #ff375f;
+    --ios-yellow: #ffd60a;
+    --ios-cyan: #64d2ff;
+    
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --text-tertiary: rgba(255, 255, 255, 0.4);
+    
+    --bg-dark: #000000;
+    
+    --font-ios: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font-ios);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    background: 
+        radial-gradient(ellipse at 20% 80%, rgba(120, 0, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(0, 130, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 0, 100, 0.08) 0%, transparent 60%),
+        var(--bg-dark);
+    background-size: 200% 200%;
+    animation: bgShift 20s ease infinite;
+}
+
+@keyframes bgShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Main Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+}
+
+.title {
+    font-size: 1.5em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--glass-bg-strong);
+    border-radius: 20px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+    transition: all 0.3s;
+}
+
+.status-dot.active {
+    background: var(--ios-green);
+    box-shadow: 0 0 12px var(--ios-green);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.status-dot.loading {
+    background: var(--ios-yellow);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.status-dot.error {
+    background: var(--ios-red);
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.status-text {
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.status-text.active { color: var(--ios-green); }
+.status-text.loading { color: var(--ios-yellow); }
+.status-text.error { color: var(--ios-red); }
+
+/* Main Content */
+.main-content {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Video Panel */
+.video-panel {
+    flex: 0 0 60%;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-container {
+    position: relative;
+    flex: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--glass-shadow);
+}
+
+#videoElement {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.25;
+    transform: scaleX(-1);
+    filter: saturate(1.2);
+}
+
+#poseCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1);
+}
+
+/* Video Overlay */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 100;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.video-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.1);
+}
+
+.camera-request { text-align: center; }
+
+.camera-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 32px 48px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.05) 100%);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.camera-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.08) 100%);
+}
+
+.camera-btn:active { transform: translateY(0) scale(0.98); }
+
+.btn-icon {
+    font-size: 3em;
+    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.3));
+}
+
+.btn-text {
+    font-family: var(--font-ios);
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.02em;
+}
+
+.camera-hint {
+    margin-top: 16px;
+    color: var(--text-tertiary);
+    font-size: 0.9em;
+}
+
+/* No Face Indicator */
+.no-face-indicator {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background: rgba(255, 69, 58, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 69, 58, 0.3);
+    border-radius: 16px;
+    color: var(--ios-red);
+    font-size: 0.85em;
+    font-weight: 500;
+    display: none;
+    z-index: 50;
+    animation: fadeIn 0.3s ease;
+}
+
+.no-face-indicator.visible { display: flex; align-items: center; gap: 8px; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Stats Panel */
+.stats-panel {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+}
+
+.stats-panel::-webkit-scrollbar { width: 4px; }
+.stats-panel::-webkit-scrollbar-track { background: transparent; }
+.stats-panel::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 2px; }
+
+/* Glass Card */
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    background: var(--glass-bg-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Age Card */
+.age-card {
+    background: linear-gradient(135deg, rgba(10, 132, 255, 0.15) 0%, rgba(100, 210, 255, 0.1) 100%);
+    border-color: rgba(10, 132, 255, 0.3);
+    text-align: center;
+    padding: 24px;
+}
+
+.age-card .stat-label {
+    font-size: 0.8em;
+    color: var(--ios-cyan);
+    font-weight: 500;
+}
+
+.age-value {
+    font-size: 4.5em !important;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, var(--ios-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    text-shadow: 0 0 40px rgba(100, 210, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.stat-label {
+    font-size: 0.75em;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 2.2em;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1;
+}
+
+.stat-unit {
+    font-size: 0.85em;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+}
+
+/* Vitals Grid */
+.vitals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.vital-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.vital-card:hover {
+    background: var(--glass-bg-strong);
+    transform: scale(1.02);
+}
+
+.vital-card .stat-value { font-size: 1.8em; }
+.vital-card.heart .stat-value { color: var(--ios-pink); }
+.vital-card.breath .stat-value { color: var(--ios-cyan); }
+.vital-card.blink .stat-value { color: var(--ios-yellow); }
+
+/* Pulse Ring */
+.pulse-ring {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    margin: 8px auto 0;
+    border-radius: 50%;
+    background: rgba(255, 55, 95, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pulse-ring::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    border: 2px solid var(--ios-pink);
+    opacity: 0;
+}
+
+.pulse-ring.active::before {
+    animation: pulseRing 1s ease-out infinite;
+}
+
+@keyframes pulseRing {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.pulse-ring svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--ios-pink);
+}
+
+/* Progress Cards */
+.progress-card { padding: 16px 20px; }
+
+.progress-card .stat-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.progress-card .stat-label span:last-child {
+    font-weight: 600;
+    color: #fff;
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+    position: relative;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.progress-bar.posture-good { background: linear-gradient(90deg, var(--ios-green), #50e080); }
+.progress-bar.posture-mid { background: linear-gradient(90deg, var(--ios-orange), #ffb340); }
+.progress-bar.posture-bad { background: linear-gradient(90deg, var(--ios-red), #ff6b6b); }
+.progress-bar.fatigue { background: linear-gradient(90deg, var(--ios-yellow), var(--ios-orange)); }
+.progress-bar.stress { background: linear-gradient(90deg, var(--ios-red), var(--ios-purple)); }
+
+/* Recommendations */
+.recommendations-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    max-height: 160px;
+    overflow: hidden;
+}
+
+.recommendations-title {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.recommendations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    max-height: 100px;
+}
+
+.recommendation-empty {
+    color: var(--text-tertiary);
+    font-size: 0.9em;
+    text-align: center;
+    padding: 16px;
+}
+
+.recommendation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--glass-bg-strong);
+    border-radius: 14px;
+    animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 3px solid var(--ios-blue);
+}
+
+.recommendation-item.warning {
+    border-left-color: var(--ios-orange);
+    background: rgba(255, 159, 10, 0.1);
+}
+
+.recommendation-item.critical {
+    border-left-color: var(--ios-red);
+    background: rgba(255, 69, 58, 0.1);
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.recommendation-time {
+    font-size: 0.75em;
+    color: var(--text-tertiary);
+    min-width: 50px;
+}
+
+.recommendation-text {
+    flex: 1;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .main-content { flex-direction: column; }
+    .video-panel { flex: 0 0 55%; }
+    .stats-panel { flex: 1; flex-direction: row; flex-wrap: wrap; }
+    .stat-card { flex: 1 1 calc(50% - 8px); }
+    .age-card { flex: 1 1 100%; }
+}
+
+@media (max-width: 768px) {
+    .app-container { padding: 12px; gap: 12px; }
+    .main-header { padding: 12px 16px; }
+    .title { font-size: 1.2em; }
+    .stat-card { flex: 1 1 100%; }
+    .vitals-grid { grid-template-columns: 1fr; }
+    .age-value { font-size: 3.5em !important; }
+}
